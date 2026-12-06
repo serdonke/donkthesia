@@ -1,7 +1,6 @@
 #ifndef WINDOW_H
 #define WINDOW_H
 #include <log.h>
-#include <GLFW/glfw3.h>
 
 #define WINDOW_INITIALIZED_SUCCESSFULLY 0X00000000
 #define WINDOW_NOT_INITIALIZED 0X0000001

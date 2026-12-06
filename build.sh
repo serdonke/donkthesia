@@ -6,7 +6,7 @@ CC=clang
 CFLAGS="-std=c11 -g -O0 -Wall -Wextra -DLOG_USE_COLOR"
 INCLUDES="-Iexternal/glfw/include -Iexternal/log.c/src -Iinclude/"
 SOURCES="src/main.c src/window.c external/log.c/src/log.c"
-LIBS="build/glfw/src/libglfw3.a -lm"
+LIBS="build/glfw/src/libglfw3.a -lm -lOpenGL"
 GLFW_FLAGS="-DCMAKE_C_COMPILER=$CC -DCMAKE_BUILD_TYPE=Release
             -DGLFW_BUILD_EXAMPLES=OFF -DGLFW_BUILD_TESTS=OFF -DGLFW_BUILD_DOCS=OFF"
 
