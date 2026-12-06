@@ -1,0 +1,31 @@
+#!/usr/bin/env bash
+# Run clang-format on staged C files and re-stage them before committing.
+set -euo pipefail
+
+if ! command -v clang-format >/dev/null; then
+    echo "pre-commit: clang-format is not installed, so C files can't be formatted" >&2
+    exit 1
+fi
+
+# The paths git diff prints are relative to the repo root.
+cd "$(git rev-parse --show-toplevel)"
+
+staged=0
+# -z keeps odd names intact; ACMR skips deletions. external/ is excluded
+# explicitly because the submodule external/log.c itself matches '*.c'.
+while IFS= read -r -d '' f; do
+    staged=1
+    before=$(git hash-object -- "$f")
+    clang-format -i -- "$f" # if this fails, set -e aborts the commit
+    if [ "$(git hash-object -- "$f")" != "$before" ]; then
+        echo "pre-commit: formatted $f"
+    fi
+    # Literal, so a name like "[x].c" isn't treated as a glob.
+    git --literal-pathspecs add -- "$f"
+done < <(git diff --cached --name-only -z --diff-filter=ACMR -- '*.c' '*.h' ':(exclude)external/')
+
+# If formatting undid every staged change, git would record an empty commit.
+if [ "$staged" = 1 ] && git diff --cached --quiet; then
+    echo "pre-commit: nothing left to commit after clang-format" >&2
+    exit 1
+fi
