@@ -4,18 +4,18 @@
 typedef struct DonkWindow {
     size_t height;
     size_t width;
-    const char* title;
+    const char *title;
     GLFWwindow *window;
 } DonkWindow;
 
 static DonkWindow currentWindow;
 
-void ErrorCallback(int err, const char* msg)
+void ErrorCallback(int err, const char *msg)
 {
     log_error("GLFW error: %x with message %s", err, msg);
 }
 
-int initWindow(const char* title, size_t height, size_t width)
+int initWindow(const char *title, size_t height, size_t width)
 {
     glfwSetErrorCallback(ErrorCallback);
 
@@ -25,8 +25,10 @@ int initWindow(const char* title, size_t height, size_t width)
     currentWindow.width  = width;
     currentWindow.height = height;
     currentWindow.title  = title;
-    
-    currentWindow.window = glfwCreateWindow((int)currentWindow.width, (int)currentWindow.height, currentWindow.title, NULL, NULL);
+
+    currentWindow.window =
+        glfwCreateWindow((int)currentWindow.width, (int)currentWindow.height,
+                         currentWindow.title, NULL, NULL);
 
     return WINDOW_INITIALIZED_SUCCESSFULLY;
 }

@@ -7,7 +7,7 @@ int main(void)
     if (initWindow("Dnkthesia", 720, 1280) == WINDOW_NOT_INITIALIZED) {
         log_info("Window Initialization Failed");
     }
-    int status = openWindow(); 
+    int status = openWindow();
 
     return 0;
 }
