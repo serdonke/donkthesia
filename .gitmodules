@@ -1,3 +1,6 @@
 [submodule "external/log.c"]
 	path = external/log.c
 	url = https://github.com/rxi/log.c
+[submodule "external/glfw"]
+	path = external/glfw
+	url = https://github.com/glfw/glfw
